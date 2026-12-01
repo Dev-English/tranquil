@@ -158,21 +158,31 @@
       @media (min-width:768px){.x-card{grid-template-columns:minmax(120px,1fr) 2fr;align-items:end;min-height:clamp(280px,38vh,420px)}}
 
       /* gallery */
-      .x-gal{overflow:hidden}
-      .x-gal__track{display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:0 var(--x-pad) 12px;scrollbar-width:none}
-      .x-gal__track::-webkit-scrollbar{display:none}
-      .x-gal__item{flex:0 0 auto;width:min(82vw,520px);aspect-ratio:4/5;scroll-snap-align:center;border-radius:clamp(14px,1.6vw,24px);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,40px);border:1px solid var(--x-line)}
-      .x-gal__item--t1{background:radial-gradient(120% 90% at 20% 10%,#4a3523,var(--x-esp2))}
-      .x-gal__item--t2{background:radial-gradient(120% 90% at 90% 80%,#806842,#1b130e)}
-      .x-gal__item--photo{margin:0;padding:0;justify-content:flex-end;background:var(--x-esp2)}
-      .x-gal__item--photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
-      .x-gal__item--photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,10,0) 45%,rgba(18,13,10,.88) 100%);pointer-events:none}
-      .x-gal__cap{position:relative;z-index:1;padding:clamp(22px,3vw,40px);display:grid;gap:12px}
-      .x-gal__cap h3{margin:0}
-      .x-gal__item span{font:600 12px/1 var(--x-sans);letter-spacing:.22em;text-transform:uppercase;color:var(--x-gold)}
-      .x-gal__item h3{font:400 clamp(34px,4vw,60px)/1 var(--x-serif);margin:0 0 12px}
-      .x-gal__item p{color:var(--x-mute);margin:0;font-size:15px}
-      .x-gal__glyph{position:absolute;right:-.1em;top:-.18em;font:italic 400 clamp(180px,26vw,360px)/1 var(--x-serif);color:rgba(200,169,106,.12);pointer-events:none}
+      .x-bento{--x-r:clamp(14px,1.6vw,24px);display:grid;gap:10px;margin-top:clamp(24px,3vw,44px);grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(clamp(40px,11vw,64px),auto);
+        grid-template-areas:"a a" "a a" "a a" "a a" "a a" "a a" "a a" "a a" "b ." "b c" "b c" "b c" "b c" "t t" "t t" "t t" "d u" "d u" "d u" "d u" ". u" "e e" "e e" "e e" "e e" "e e" "e e" "e e"}
+      .x-t-a{grid-area:a}.x-t-b{grid-area:b}.x-t-c{grid-area:c}.x-t-t{grid-area:t}.x-t-d{grid-area:d}.x-t-u{grid-area:u}.x-t-e{grid-area:e}
+      .x-tile{position:relative;margin:0;min-width:0;overflow:hidden;isolation:isolate;border-radius:var(--x-r);border:1px solid rgba(200,169,106,.42);background:var(--x-esp2);display:flex;flex-direction:column;justify-content:flex-end}
+      .x-tile__media{position:absolute;inset:0;overflow:hidden;z-index:0}
+      .x-tile__media img{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
+      .x-tile--photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,13,10,0) 38%,rgba(18,13,10,.55) 66%,rgba(18,13,10,.92) 100%);pointer-events:none}
+      .x-tile__cap{position:relative;z-index:2;padding:clamp(14px,2.4vw,32px);display:grid;gap:8px}
+      .x-tile span{font:600 12px/1.2 var(--x-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--x-gold)}
+      .x-tile h3{font:400 clamp(22px,3vw,44px)/1.02 var(--x-serif);margin:0;color:var(--x-ivory)}
+      .x-tile p{color:var(--x-mute);margin:0;font-size:clamp(13px,1.1vw,15px);line-height:1.45}
+      .x-tile--text{justify-content:space-between;gap:20px;padding:clamp(18px,2.6vw,36px)}
+      .x-tile--t1{background:radial-gradient(120% 90% at 20% 10%,#4a3523,var(--x-esp2))}
+      .x-tile--t2{background:radial-gradient(120% 90% at 90% 80%,#806842,#1b130e)}
+      .x-tile--text>div{position:relative;display:grid;gap:10px}
+      .x-tile__glyph{position:absolute;right:-.08em;top:-.2em;font:italic 400 clamp(140px,20vw,300px)/1 var(--x-serif)!important;letter-spacing:0!important;text-transform:none!important;color:rgba(200,169,106,.12)!important;pointer-events:none}
+      @media (min-width:600px){
+        .x-bento{gap:clamp(12px,1.4vw,20px);grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(clamp(170px,26vw,250px),auto);
+          grid-template-areas:"a a b" "a a b" "c t t" "c d d" "u e e"}
+      }
+      @media (min-width:1024px){
+        .x-bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(clamp(210px,18vw,320px),auto);
+          grid-template-areas:"a a b c" "a a b t" "d u e e" "d u e e"}
+        .x-tile__media img{top:-8%;height:116%;translate:0 var(--py,0px)}
+      }
 
       /* stats */
       .x-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));border-top:1px solid var(--x-line)}
@@ -279,10 +289,17 @@
       .x-motion .x-up{opacity:0;transform:translateY(36px);transition:opacity 1s var(--x-ease),transform 1s var(--x-ease)}
       .x-motion .x-up.is-in{opacity:1;transform:none}
       .x-motion .x-head.is-hidden{transform:translateY(-100%)}
-      .x-motion .x-gal__item--photo img{clip-path:inset(100% 0 0 0);transform:scale(1.18);transition:clip-path 1.4s var(--x-ease),transform 1.9s var(--x-ease)}
-      .x-motion .x-gal__item--photo .x-gal__cap{opacity:0;transform:translateY(24px);transition:opacity 1s .5s var(--x-ease),transform 1s .5s var(--x-ease)}
-      .x-motion .x-gal__item--photo.is-in img{clip-path:inset(0 0 0 0);transform:none}
-      .x-motion .x-gal__item--photo.is-in .x-gal__cap{opacity:1;transform:none}
+      .x-motion .x-tile{clip-path:inset(100% 0 0 0 round var(--x-r));transition:clip-path 1.3s var(--x-ease) var(--d,0ms)}
+      .x-motion .x-tile.is-in{clip-path:inset(0 0 0 0 round var(--x-r))}
+      .x-motion .x-tile__media img{scale:1.12;transition:scale 1.6s var(--x-ease) var(--d,0ms)}
+      .x-motion .x-tile.is-in .x-tile__media img{scale:1}
+      .x-motion .x-tile__cap,.x-motion .x-tile--text>*{opacity:0;transform:translateY(20px);transition:opacity .9s var(--x-ease) calc(var(--d,0ms) + .4s),transform .9s var(--x-ease) calc(var(--d,0ms) + .4s),translate .5s var(--x-ease)}
+      .x-motion .x-tile.is-in .x-tile__cap,.x-motion .x-tile--text.is-in>*{opacity:1;transform:none}
+      .x-motion .x-tile--text .x-tile__glyph{transform:none}
+      @media (hover:hover) and (pointer:fine){
+        .x-motion .x-tile.is-in:hover .x-tile__media img{scale:1.06;transition-duration:.9s;transition-delay:0s}
+        .x-motion .x-tile.is-in:hover .x-tile__cap{translate:0 -8px}
+      }
       .x-motion .x-menu{clip-path:circle(0 at calc(100% - 48px) 40px);opacity:1;transition:clip-path .9s var(--x-ease),visibility .9s}
       .x-motion .is-menu .x-menu{clip-path:circle(150% at calc(100% - 48px) 40px)}
       .x-motion .x-menu a{transform:translateY(105%);transition:transform .8s var(--x-ease),color .3s}
@@ -301,13 +318,6 @@
         .x-cur.is-big{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(200,169,106,.12)}
         .x-mag{will-change:transform;transition:transform .4s var(--x-ease),background .4s,color .4s}
       }
-      @media (min-width:1024px) and (pointer:fine){
-        .x-gal.is-h{padding:0}
-        .x-gal.is-h .x-gal__pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-        .x-gal.is-h .x-gal__track{overflow:visible;scroll-snap-type:none;will-change:transform}
-        .x-gal.is-h .x-gal__item{width:clamp(340px,30vw,520px);max-height:62vh}
-        .x-gal.is-h .x-h2{margin-bottom:clamp(20px,3vh,40px)}
-      }
       @media (hover:hover) and (pointer:fine){
         .x-motion .x-follow{transform:none;scale:.7;transition:opacity .4s,scale .5s var(--x-ease)}
         .x-motion .x-follow.is-on{scale:1}
@@ -321,11 +331,10 @@
         .x-hero__row .x-lead{font-size:14px}
         .x-menu{justify-content:flex-start}
         .x-menu a{font-size:clamp(28px,5vw,44px)}
-        .x-gal__item{aspect-ratio:auto;min-height:72svh;width:min(60vw,420px)}
       }
       @media (min-width:1921px){:root{--x-max:1680px}}
       img,canvas{max-width:100%}
-      .x-gal__track,.x-marq{max-width:100vw}
+      .x-marq{max-width:100vw}
       @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
     </style>
   </head>
@@ -496,19 +505,17 @@
         </section>
 
         <section class="x-sec x-gal" id="atmosphere" data-nav="Atmosphere">
-          <div class="x-gal__pin" id="galpin">
-            <div class="x-wrap">
-              <p class="x-eye">Atmosphere</p>
-              <h2 class="x-h2">A space made for <em>quiet</em>.</h2>
-            </div>
-            <div class="x-gal__track" id="galtrack" tabindex="0" aria-label="Atmosphere, scroll sideways">
-              <figure class="x-gal__item x-gal__item--photo"><img src="tranquil-hero.jpg" alt="The softly lit interior of Tranquil Salon &amp; Spa" loading="lazy" /><figcaption class="x-gal__cap"><span>01 · The salon</span><h3>Above the bustle</h3><p>Two calm floors in Max Mall, Kusugal Road.</p></figcaption></figure>
-              <figure class="x-gal__item x-gal__item--photo"><img src="tranquil-hair.jpg" alt="A stylist finishing a glossy blow-dry" loading="lazy" /><figcaption class="x-gal__cap"><span>02 · Hair</span><h3>Hair artistry</h3><p>Colour, balayage and keratin with L'Oréal Professionnel.</p></figcaption></figure>
-              <article class="x-gal__item x-gal__item--t1"><span class="x-gal__glyph" aria-hidden="true">L</span><span>Light</span><div><h3>Soft light</h3><p>Warm, low lighting that lets the eyes rest the moment you arrive.</p></div></article>
-              <figure class="x-gal__item x-gal__item--photo"><img src="tranquil-skin.jpg" alt="A calming facial in progress" loading="lazy" /><figcaption class="x-gal__cap"><span>03 · Skin</span><h3>Glowing skin</h3><p>Facials, clean-ups and glow treatments.</p></figcaption></figure>
-              <figure class="x-gal__item x-gal__item--photo"><img src="tranquil-spa.jpg" alt="A spa room with warm towels, oils and candlelight" loading="lazy" /><figcaption class="x-gal__cap"><span>04 · Spa</span><h3>Spa rituals</h3><p>Relaxing massages and restorative therapies.</p></figcaption></figure>
-              <article class="x-gal__item x-gal__item--t2"><span class="x-gal__glyph" aria-hidden="true">C</span><span>Care</span><div><h3>Clean hands</h3><p>Sterilised tools and premium products, every time, without exception.</p></div></article>
-              <figure class="x-gal__item x-gal__item--photo"><img src="tranquil-bridal.jpg" alt="A bride with soft bridal hair and makeup" loading="lazy" /><figcaption class="x-gal__cap"><span>05 · Bridal</span><h3>Bridal beauty</h3><p>MAC, Huda Beauty, Bobbi Brown, Estée Lauder, Smashbox.</p></figcaption></figure>
+          <div class="x-wrap">
+            <p class="x-eye">Atmosphere</p>
+            <h2 class="x-h2">A space made for <em>quiet</em>.</h2>
+            <div class="x-bento">
+              <figure class="x-tile x-tile--photo x-t-a"><div class="x-tile__media"><img src="tranquil-hero.jpg" alt="The softly lit interior of Tranquil Salon &amp; Spa" loading="lazy" /></div><figcaption class="x-tile__cap"><span>01 · The salon</span><h3>Above the bustle</h3><p>Two calm floors in Max Mall, Kusugal Road.</p></figcaption></figure>
+              <figure class="x-tile x-tile--photo x-t-b"><div class="x-tile__media"><img src="tranquil-hair.jpg" alt="A stylist finishing a glossy blow-dry" loading="lazy" /></div><figcaption class="x-tile__cap"><span>02 · Hair</span><h3>Hair artistry</h3><p>Colour, balayage and keratin with L'Oréal Professionnel.</p></figcaption></figure>
+              <figure class="x-tile x-tile--photo x-t-c"><div class="x-tile__media"><img src="tranquil-skin.jpg" alt="A calming facial in progress" loading="lazy" /></div><figcaption class="x-tile__cap"><span>03 · Skin</span><h3>Glowing skin</h3><p>Facials, clean-ups and glow treatments.</p></figcaption></figure>
+              <article class="x-tile x-tile--text x-tile--t1 x-t-t"><span class="x-tile__glyph" aria-hidden="true">L</span><span>Light</span><div><h3>Soft light</h3><p>Warm, low lighting that lets the eyes rest the moment you arrive.</p></div></article>
+              <figure class="x-tile x-tile--photo x-t-d"><div class="x-tile__media"><img src="tranquil-spa.jpg" alt="A spa room with warm towels, oils and candlelight" loading="lazy" /></div><figcaption class="x-tile__cap"><span>04 · Spa</span><h3>Spa rituals</h3><p>Relaxing massages and restorative therapies.</p></figcaption></figure>
+              <article class="x-tile x-tile--text x-tile--t2 x-t-u"><span class="x-tile__glyph" aria-hidden="true">C</span><span>Care</span><div><h3>Clean hands</h3><p>Sterilised tools and premium products, every time, without exception.</p></div></article>
+              <figure class="x-tile x-tile--photo x-t-e"><div class="x-tile__media"><img src="tranquil-bridal.jpg" alt="A bride with soft bridal hair and makeup" loading="lazy" /></div><figcaption class="x-tile__cap"><span>05 · Bridal</span><h3>Bridal beauty</h3><p>MAC, Huda Beauty, Bobbi Brown, Estée Lauder, Smashbox.</p></figcaption></figure>
             </div>
           </div>
         </section>
@@ -734,24 +741,16 @@
         }, { threshold: 0.6 });
         $$("[data-count]").forEach(function (el) { el.textContent = (+(el.getAttribute("data-from") || 0)).toFixed(+(el.getAttribute("data-dec") || 0)); cio.observe(el); });
 
-        // gallery photos: clip-path reveal as each enters view (works with the horizontal track too)
-        var gio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); gio.unobserve(e.target); } }); }, { threshold: 0.2 });
-        $$(".x-gal__item--photo").forEach(function (el) { gio.observe(el); });
+        // bento tiles: clip-path reveal, staggered 80ms within each batch entering view
+        var tiles = $$(".x-tile");
+        var gio = new IntersectionObserver(function (es) {
+          var k = 0;
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.style.setProperty("--d", (k++ * 80) + "ms"); e.target.classList.add("is-in"); gio.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        tiles.forEach(function (el) { gio.observe(el); });
 
-        // horizontal gallery (desktop, fine pointer only)
-        var gal = d.getElementById("atmosphere"), track = d.getElementById("galtrack");
-        var hq = w.matchMedia("(min-width:1024px) and (pointer:fine)"), hDist = 0;
-        function setupGal() {
-          if (hq.matches) {
-            gal.classList.add("is-h");
-            track.style.transform = "";
-            hDist = Math.max(0, track.scrollWidth - w.innerWidth + 40);
-            gal.style.height = (w.innerHeight + hDist) + "px";
-          } else { gal.classList.remove("is-h"); gal.style.height = ""; track.style.transform = ""; hDist = 0; }
-        }
-        setupGal();
-        w.addEventListener("resize", setupGal);
-        w.addEventListener("load", setupGal);
+        // subtle parallax drift on bento photos (desktop only)
+        var pq = w.matchMedia("(min-width:1024px)"), pimgs = $$(".x-tile--photo .x-tile__media img");
 
         // stacking cards
         var cards = $$(".x-card"), sq = w.matchMedia("(min-width:768px) and (min-height:600px)");
@@ -768,10 +767,14 @@
             var n = Math.round(p * words.length);
             words.forEach(function (s, i) { s.classList.toggle("is-on", i < n); });
           }
-          if (hDist) {
-            var g = gal.getBoundingClientRect(), gp = Math.min(1, Math.max(0, -g.top / hDist));
-            track.style.transform = "translate3d(" + (-gp * hDist) + "px,0,0)";
-          }
+          if (pq.matches) {
+            pimgs.forEach(function (im) {
+              var r = im.parentNode.getBoundingClientRect();
+              if (r.bottom < -100 || r.top > vh + 100) return;
+              var p = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
+              im.style.setProperty("--py", (-p * r.height * 0.07).toFixed(1) + "px");
+            });
+          } else pimgs.forEach(function (im) { im.style.removeProperty("--py"); });
           if (sq.matches) {
             cards.forEach(function (c, i) {
               var next = cards[i + 1];
