@@ -289,12 +289,15 @@
       .x-motion .x-up{opacity:0;transform:translateY(36px);transition:opacity 1s var(--x-ease),transform 1s var(--x-ease)}
       .x-motion .x-up.is-in{opacity:1;transform:none}
       .x-motion .x-head.is-hidden{transform:translateY(-100%)}
+      /* tile reveal only on larger screens; on phones the gallery is always visible */
+      @media (min-width:768px){
       .x-motion .x-tile{clip-path:inset(100% 0 0 0 round var(--x-r));transition:clip-path 1.3s var(--x-ease) var(--d,0ms)}
       .x-motion .x-tile.is-in{clip-path:inset(0 0 0 0 round var(--x-r))}
       .x-motion .x-tile__media img{scale:1.12;transition:scale 1.6s var(--x-ease) var(--d,0ms)}
       .x-motion .x-tile.is-in .x-tile__media img{scale:1}
       .x-motion .x-tile__cap,.x-motion .x-tile--text>*{opacity:0;transform:translateY(20px);transition:opacity .9s var(--x-ease) calc(var(--d,0ms) + .4s),transform .9s var(--x-ease) calc(var(--d,0ms) + .4s),translate .5s var(--x-ease)}
       .x-motion .x-tile.is-in .x-tile__cap,.x-motion .x-tile--text.is-in>*{opacity:1;transform:none}
+      }
       .x-motion .x-tile--text .x-tile__glyph{transform:none}
       @media (hover:hover) and (pointer:fine){
         .x-motion .x-tile.is-in:hover .x-tile__media img{scale:1.06;transition-duration:.9s;transition-delay:0s}
