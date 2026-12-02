@@ -743,11 +743,16 @@
 
         // bento tiles: clip-path reveal, staggered 80ms within each batch entering view
         var tiles = $$(".x-tile");
-        var gio = new IntersectionObserver(function (es) {
-          var k = 0;
-          es.forEach(function (e) { if (e.isIntersecting) { e.target.style.setProperty("--d", (k++ * 80) + "ms"); e.target.classList.add("is-in"); gio.unobserve(e.target); } });
-        }, { threshold: 0.12 });
-        tiles.forEach(function (el) { gio.observe(el); });
+        // observe the unclipped grid, not the clipped tiles (mobile Chrome never reports a fully clipped tile as visible)
+        var bento = d.querySelector(".x-bento");
+        function showTiles() { tiles.forEach(function (el, i) { el.style.setProperty("--d", (i * 80) + "ms"); el.classList.add("is-in"); }); }
+        if (!bento || !("IntersectionObserver" in w)) { showTiles(); } else {
+          var gio = new IntersectionObserver(function (es) {
+            if (es.some(function (e) { return e.isIntersecting; })) { showTiles(); gio.disconnect(); }
+          }, { threshold: 0, rootMargin: "0px 0px -10% 0px" });
+          gio.observe(bento);
+          setTimeout(showTiles, 4000);
+        }
 
         // subtle parallax drift on bento photos (desktop only)
         var pq = w.matchMedia("(min-width:1024px)"), pimgs = $$(".x-tile--photo .x-tile__media img");
